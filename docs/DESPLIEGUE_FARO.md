@@ -57,3 +57,28 @@ pip install -r requirements-dev.txt
 FARO_ADMIN_PASSWORD=prueba FARO_INSECURE_COOKIES=1 uvicorn faro.app:app --reload
 ```
 Abre http://localhost:8000 y http://localhost:8000/admin
+
+---
+
+# Alternativa: instalar en BanaHosting (cPanel → Setup Python App)
+
+Probado en local con el adaptador WSGI (`passenger_wsgi.py`): portada, Biblia, noticias y login responden bien.
+Requisito: una versión de Python **3.10 o superior** en el selector (el código usa tipos de 3.10).
+
+1. **Subir el código** al cPanel (Administrador de archivos), a una carpeta **fuera de `public_html`**, por ejemplo `/home/USUARIO/faro_app/`.
+   Debe quedar así: `faro_app/passenger_wsgi.py`, `faro_app/requirements-cpanel.txt`, `faro_app/faro/…`
+2. **Setup Python App → Create Application**:
+   - Python version: 3.10 o superior
+   - Application root: `faro_app`
+   - Application URL: el dominio (o un subdominio de prueba como `prueba.farodeluzradio.com`)
+   - Application startup file: `passenger_wsgi.py`
+   - Application Entry point: `application`
+3. **Variables de entorno** (en la misma pantalla, «Add Variable»):
+   - `FARO_ADMIN_PASSWORD` = tu contraseña
+   - `FARO_SECRET` = cadena larga al azar
+   - `FARO_DATA_DIR` = `/home/USUARIO/faro_data` (carpeta fuera de `public_html`; créala antes)
+4. **Instalar dependencias:** en la pantalla de la app, campo «Configuration files» = `requirements-cpanel.txt` → **Run Pip Install**.
+5. **Restart**, abre la dirección y entra a `/admin`.
+6. La base de datos se crea sola en `FARO_DATA_DIR/faro.db`. Respalda esa carpeta.
+
+Prueba primero en un **subdominio** y no toques el dominio principal hasta tener la copia de seguridad del sitio actual.

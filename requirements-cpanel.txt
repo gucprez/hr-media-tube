@@ -1,0 +1,4 @@
+fastapi
+jinja2
+python-multipart
+a2wsgi
